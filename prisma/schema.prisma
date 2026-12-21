@@ -1,0 +1,77 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+    OWNER
+    MEMBER
+    VIEWER
+}
+
+model User {
+  id           String       @id @default(uuid()) @db.Uuid
+  email        String       @unique
+  passwordHash String
+  memberships  Membership[]
+}
+model Organization {
+  id          String       @id @default(uuid()) @db.Uuid
+  name        String
+  memberships Membership[]
+  projects    Project[]
+}
+
+model Membership {
+  orgId  String       @db.Uuid
+  userId String       @db.Uuid
+  role   Role
+  org    Organization @relation(fields: [orgId], references: [id])
+  user   User         @relation(fields: [userId], references: [id])
+
+  @@id([orgId, userId])
+  @@index([userId])
+}
+
+model Project {
+  id     String       @id @default(uuid()) @db.Uuid
+  orgId  String       @db.Uuid
+  name   String
+  org    Organization @relation(fields: [orgId], references: [id])
+  issues Issue[]
+
+  @@unique([orgId, id])
+}
+
+model Issue {
+  id          String    @id @default(uuid()) @db.Uuid
+  orgId       String    @db.Uuid
+  projectId   String    @db.Uuid
+  title       String
+  description String    @default("")
+  status      String    @default("OPEN")
+  assigneeId  String?   @db.Uuid // service must check membership
+  version     Int       @default(1)
+  createdAt   DateTime  @default(now())
+  project     Project   @relation(fields: [orgId, projectId], references: [orgId, id])
+  comments    Comment[]
+
+  @@unique([orgId, id])
+  @@index([orgId, createdAt, id])
+}
+
+model Comment {
+  id        String   @id @default(uuid()) @db.Uuid
+  orgId     String   @db.Uuid
+  issueId   String   @db.Uuid
+  authorId  String   @db.Uuid
+  body      String
+  createdAt DateTime @default(now())
+  issue     Issue    @relation(fields: [orgId, issueId], references: [orgId, id])
+
+  @@index([orgId, issueId])
+}

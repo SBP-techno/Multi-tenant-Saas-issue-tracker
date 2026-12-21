@@ -1,0 +1,15 @@
+# installed packages
+node_modules/
+
+# secrets
+.env
+
+# generated Prisma client
+generated/
+
+# build and test output
+dist/
+coverage/
+
+# logs
+*.log
