@@ -8,22 +8,25 @@ datasource db {
 }
 
 enum Role {
-    OWNER
-    MEMBER
-    VIEWER
+  OWNER
+  MEMBER
+  VIEWER
 }
 
 model User {
-  id           String       @id @default(uuid()) @db.Uuid
-  email        String       @unique
-  passwordHash String
-  memberships  Membership[]
+  id            String         @id @default(uuid()) @db.Uuid
+  email         String         @unique
+  passwordHash  String
+  memberships   Membership[]
+  refreshTokens RefreshToken[]
 }
+
 model Organization {
-  id          String       @id @default(uuid()) @db.Uuid
-  name        String
-  memberships Membership[]
-  projects    Project[]
+  id            String         @id @default(uuid()) @db.Uuid
+  name          String
+  memberships   Membership[]
+  projects      Project[]
+  refreshTokens RefreshToken[]
 }
 
 model Membership {
@@ -74,4 +77,15 @@ model Comment {
   issue     Issue    @relation(fields: [orgId, issueId], references: [orgId, id])
 
   @@index([orgId, issueId])
+}
+
+model RefreshToken {
+  id             String        @id @default(uuid()) @db.Uuid
+  userId         String        @db.Uuid
+  tokenHash      String        @unique
+  expiresAt      DateTime
+  revokedAt      DateTime?
+  user           User          @relation(fields: [userId], references: [id])
+  organization   Organization? @relation(fields: [organizationId], references: [id])
+  organizationId String?       @db.Uuid
 }

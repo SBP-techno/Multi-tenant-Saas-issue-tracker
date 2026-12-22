@@ -6,5 +6,5 @@ app.use(express.json());
 
 app.get("/health", async (_req, res) => {
     await prisma.$queryRaw`SELECT 1`;
-    res.json({ ok: true });
+    res.json({ message: 'Server is running!!' });
 });

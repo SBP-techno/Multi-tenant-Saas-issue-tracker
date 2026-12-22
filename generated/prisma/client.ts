@@ -71,3 +71,8 @@ export type Issue = Prisma.IssueModel
  * 
  */
 export type Comment = Prisma.CommentModel
+/**
+ * Model RefreshToken
+ * 
+ */
+export type RefreshToken = Prisma.RefreshTokenModel
