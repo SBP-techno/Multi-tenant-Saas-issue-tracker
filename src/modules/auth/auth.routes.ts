@@ -5,4 +5,4 @@ export const authRouter = Router();
 authRouter.post("/register", c.register);
 authRouter.post("/login", c.login);
 authRouter.post("/refresh", c.refresh);
-authRouter.post("/logout", c.logout);
+authRouter.post("/logout", c.logout);   

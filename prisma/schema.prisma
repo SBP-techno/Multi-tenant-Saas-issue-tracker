@@ -27,6 +27,7 @@ model Organization {
   memberships   Membership[]
   projects      Project[]
   refreshTokens RefreshToken[]
+  auditLogs     AuditLog[]
 }
 
 model Membership {
@@ -88,4 +89,18 @@ model RefreshToken {
   user           User          @relation(fields: [userId], references: [id])
   organization   Organization? @relation(fields: [organizationId], references: [id])
   organizationId String?       @db.Uuid
+}
+
+model AuditLog {
+  id         String       @id @default(uuid()) @db.Uuid
+  orgId      String       @db.Uuid
+  actorId    String       @db.Uuid
+  action     String
+  entityType String
+  entityId   String       @db.Uuid
+  diff       Json?
+  createdAt  DateTime     @default(now())
+  org        Organization @relation(fields: [orgId], references: [id])
+
+  @@index([orgId, createdAt, id])
 }
