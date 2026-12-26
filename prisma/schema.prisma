@@ -77,7 +77,7 @@ model Comment {
   createdAt DateTime @default(now())
   issue     Issue    @relation(fields: [orgId, issueId], references: [orgId, id])
 
-  @@index([orgId, issueId])
+@@index([orgId, issueId, createdAt, id])
 }
 
 model RefreshToken {
