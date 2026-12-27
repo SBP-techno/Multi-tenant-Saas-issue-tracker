@@ -3,6 +3,7 @@ node_modules/
 
 # secrets
 .env
+.env.test
 
 # generated Prisma client
 generated/
