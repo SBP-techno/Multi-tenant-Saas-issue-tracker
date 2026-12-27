@@ -3,7 +3,7 @@ import type { Role } from "../../generated/prisma/client";
 const ALL = [
   "project:read", "project:manage",
   "issue:read", "issue:write", "comment:write",
-  "member:manage", "audit:read",
+  "member:manage", "audit:read", "member:read"
 ] as const;
 
 export type Permission = (typeof ALL)[number];

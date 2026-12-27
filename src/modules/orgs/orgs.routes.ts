@@ -5,7 +5,8 @@ import { issuesRouter } from "../issues/issues.routes";
 import { projectsRouter } from "../projects/projects.routes";
 import { auditRouter } from "../audit/audit.routes";
 import * as c from "./orgs.controller";
-
+import { membersRouter } from "../members/members.routes";
+import { orgInvitesRouter } from "../invites/invites.routes";
 export const orgsRouter = Router();
 orgsRouter.use(authenticate);
 orgsRouter.post("/", c.create);
@@ -14,3 +15,5 @@ orgsRouter.get("/:orgId", requireMembership, c.get);
 orgsRouter.use("/:orgId/projects", requireMembership, projectsRouter);
 orgsRouter.use("/:orgId/issues", requireMembership, issuesRouter);
 orgsRouter.use("/:orgId/audit-logs", requireMembership, auditRouter);
+orgsRouter.use("/:orgId/members", requireMembership, membersRouter);
+orgsRouter.use("/:orgId/invites", requireMembership, orgInvitesRouter);

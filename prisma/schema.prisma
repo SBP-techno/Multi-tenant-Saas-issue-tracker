@@ -28,6 +28,7 @@ model Organization {
   projects      Project[]
   refreshTokens RefreshToken[]
   auditLogs     AuditLog[]
+  invites       Invite[]
 }
 
 model Membership {
@@ -103,4 +104,19 @@ model AuditLog {
   org        Organization @relation(fields: [orgId], references: [id])
 
   @@index([orgId, createdAt, id])
+}
+
+model Invite {
+  id          String       @id @default(uuid()) @db.Uuid
+  orgId       String       @db.Uuid
+  email       String
+  role        Role
+  tokenHash   String       @unique
+  invitedById String       @db.Uuid
+  expiresAt   DateTime
+  acceptedAt  DateTime?
+  createdAt   DateTime     @default(now())
+  org         Organization @relation(fields: [orgId], references: [id])
+
+  @@index([orgId, email])
 }

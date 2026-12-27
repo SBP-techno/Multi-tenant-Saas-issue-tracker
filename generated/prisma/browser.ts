@@ -57,3 +57,8 @@ export type RefreshToken = Prisma.RefreshTokenModel
  * 
  */
 export type AuditLog = Prisma.AuditLogModel
+/**
+ * Model Invite
+ * 
+ */
+export type Invite = Prisma.InviteModel
